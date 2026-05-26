@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Godsmark Austin – Resume</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0f0f;
+    --mid: #4a4a4a;
+    --soft: #888;
+    --rule: #d8d0c8;
+    --accent: #1a3a5c;
+    --page: #faf8f5;
+  }
+
+  body {
+    background: #e8e4de;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+  }
+
+  .page {
+    background: var(--page);
+    width: 794px;
+    min-height: 1123px;
+    padding: 60px 64px 60px 64px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.18), 0 2px 8px rgba(0,0,0,0.08);
+    position: relative;
+    animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── HEADER ── */
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 24px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 28px;
+  }
+
+  .name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 46px;
+    line-height: 1;
+    letter-spacing: -1px;
+    color: var(--accent);
+  }
+
+  .title-tag {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin-top: 6px;
+  }
+
+  .contact-block {
+    text-align: right;
+    font-size: 12.5px;
+    color: var(--mid);
+    line-height: 1.85;
+  }
+
+  .contact-block a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  /* ── LAYOUT ── */
+  .body-grid {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 0 40px;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar { }
+
+  .sidebar-section {
+    margin-bottom: 28px;
+  }
+
+  .sidebar-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .skill-group {
+    margin-bottom: 12px;
+  }
+
+  .skill-cat {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .skill-list {
+    font-size: 12px;
+    color: var(--mid);
+    line-height: 1.7;
+  }
+
+  .edu-degree {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  .edu-school {
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  .edu-year {
+    font-size: 11px;
+    color: var(--soft);
+    margin-top: 2px;
+  }
+
+  .cert-item {
+    font-size: 12px;
+    color: var(--mid);
+    line-height: 1.7;
+  }
+
+  /* ── MAIN ── */
+  .main { }
+
+  .section {
+    margin-bottom: 26px;
+  }
+
+  .section-title {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin-bottom: 14px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .entry {
+    margin-bottom: 16px;
+  }
+
+  .entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 2px;
+  }
+
+  .entry-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .entry-date {
+    font-size: 11px;
+    color: var(--soft);
+    white-space: nowrap;
+  }
+
+  .entry-sub {
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 5px;
+  }
+
+  .entry-sub a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  ul.bullets {
+    padding-left: 14px;
+    list-style: none;
+  }
+
+  ul.bullets li {
+    font-size: 12.5px;
+    color: var(--mid);
+    line-height: 1.65;
+    position: relative;
+    padding-left: 10px;
+    margin-bottom: 3px;
+  }
+
+  ul.bullets li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--rule);
+    font-weight: 700;
+  }
+
+  .profile-text {
+    font-size: 13px;
+    color: var(--mid);
+    line-height: 1.75;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    background: #eae6e0;
+    color: var(--accent);
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .page { box-shadow: none; width: 100%; min-height: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div>
+      <div class="name">Godsmark Austin</div>
+      <div class="title-tag">Software Developer &amp; Cybersecurity Enthusiast</div>
+    </div>
+    <div class="contact-block">
+      <div>+233 055 734 3191</div>
+      <div><a href="mailto:Godsmarkaustin68@gmail.com">Godsmarkaustin68@gmail.com</a></div>
+      <div><a href="https://github.com/GeniusHTH" target="_blank">github.com/GeniusHTH</a></div>
+      <div>Kumasi, Ghana</div>
+    </div>
+  </header>
+
+  <!-- BODY -->
+  <div class="body-grid">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Education</div>
+        <div class="edu-degree">BSc. Computer Science</div>
+        <div class="edu-school">KNUST</div>
+        <div class="edu-year">2021 – 2026 (Final Year)</div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Skills</div>
+
+        <div class="skill-group">
+          <div class="skill-cat">Frontend</div>
+          <div class="skill-list">React Native · HTML/CSS · JavaScript</div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-cat">Backend & Scripting</div>
+          <div class="skill-list">Python · Firebase</div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-cat">Cybersecurity</div>
+          <div class="skill-list">Penetration Testing · CTF Challenges · HackTheBox</div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-cat">ML / AI</div>
+          <div class="skill-list">Machine Learning (Fundamentals)</div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-cat">Creative</div>
+          <div class="skill-list">Video Editing · CapCut · Adobe After Effects</div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-cat">Tools</div>
+          <div class="skill-list">Git · GitHub · VS Code · Expo/Snack</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Platforms</div>
+        <div class="cert-item">HackTheBox (Active)</div>
+        <div class="cert-item">Expo / React Native</div>
+        <div class="cert-item">freeCodeCamp</div>
+      </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <div class="section">
+        <div class="section-title">Profile</div>
+        <p class="profile-text">
+          Final-year Computer Science student at KNUST with hands-on experience in frontend development, Python scripting, and cybersecurity research. Passionate about building practical software solutions and actively developing skills in penetration testing. Seeking a national service placement to contribute meaningfully while growing in a professional tech environment.
+        </p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Projects</div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">UrgeGuard</span>
+            <span class="entry-date">2024 – Present</span>
+          </div>
+          <div class="entry-sub">Final Year Project · React Native, Firebase, Android APIs</div>
+          <ul class="bullets">
+            <li>Designed and developed a biometric-aware panic button mobile app for addiction recovery support</li>
+            <li>Implemented passive urge detection via wearable biometric data (Google Health Connect / Apple HealthKit)</li>
+            <li>Built accountability partner notification system using Firebase Cloud Messaging</li>
+            <li>Integrated breathing and grounding intervention flows and an Android app-locking feature via Accessibility Services API</li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">React Native</span>
+            <span class="tag">Firebase</span>
+            <span class="tag">Android</span>
+            <span class="tag">Health APIs</span>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">YouTube Downloader</span>
+            <span class="entry-date">2023</span>
+          </div>
+          <div class="entry-sub"><a href="https://github.com/GeniusHTH/YoutubeDownloder.py" target="_blank">github.com/GeniusHTH/YoutubeDownloder.py</a></div>
+          <ul class="bullets">
+            <li>Built a Python CLI tool to download YouTube videos via URL input</li>
+            <li>Implemented user-friendly prompts and error handling for invalid links</li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">Python</span>
+            <span class="tag">CLI</span>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">Python Calculator</span>
+            <span class="entry-date">2023</span>
+          </div>
+          <div class="entry-sub"><a href="https://github.com/GeniusHTH/Calc" target="_blank">github.com/GeniusHTH/Calc</a></div>
+          <ul class="bullets">
+            <li>Developed a Python calculator with ASCII art UI and a built-in help system</li>
+            <li>Supports standard arithmetic operations with input validation</li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">Python</span>
+            <span class="tag">ASCII UI</span>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">Portfolio Website</span>
+            <span class="entry-date">2023</span>
+          </div>
+          <div class="entry-sub"><a href="https://github.com/GeniusHTH/portfolio-website" target="_blank">github.com/GeniusHTH/portfolio-website</a></div>
+          <ul class="bullets">
+            <li>Built a personal portfolio site using HTML and CSS to showcase projects and skills</li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Cybersecurity Activity</div>
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">HackTheBox Challenges</span>
+            <span class="entry-date">2023 – Present</span>
+          </div>
+          <ul class="bullets">
+            <li>Actively solving CTF-style penetration testing challenges on HackTheBox</li>
+            <li>Developing skills in web exploitation, privilege escalation, and network analysis</li>
+          </ul>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+</div>
+</body>
+</html>
